@@ -114,6 +114,9 @@ export function createTirionSurgeon({
     const sandbox = new LocalSandbox({
       root: worktreePath,
       inheritEnv: false,
+      secretEnv: process.env.BREAKSHIFT_GEMINI === '1'
+        ? ['TIRION_GOOGLE_KEY', 'HTTPS_PROXY', 'SSL_CERT_FILE']
+        : [],
       timeoutMs: timeoutSec * 1000,
     });
 

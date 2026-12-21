@@ -198,6 +198,8 @@ test('Omega gatekeeper promotes valid kills, rejects Sonar failures, and chains 
 test('Tirion runner supervises CLI through Omega LocalSandbox without leaking parent secrets', async () => {
   const dir = makeTempDir();
   let surgeon;
+  const originalEnv = process.env;
+  process.env = { ...originalEnv, BREAKSHIFT_GEMINI: '0', TIRION_GOOGLE_KEY: 'fixture' };
   try {
     const stubBin = join(dir, 'fake-tirion.mjs');
     writeFileSync(
@@ -205,7 +207,7 @@ test('Tirion runner supervises CLI through Omega LocalSandbox without leaking pa
       [
         '#!/usr/bin/env node',
         'const leaked = Boolean(process.env.SUPER_SECRET_SHOULD_NOT_LEAK);',
-        'console.log(JSON.stringify({ final_text: "leaked=" + leaked, outcome: "completed", session_id: "sess-1", usage: { input_tokens: 120, output_tokens: 45 } }));',
+        'console.log(JSON.stringify({ final_text: "leaked=" + leaked + ",gemini=" + (process.env.TIRION_GOOGLE_KEY === "fixture"), outcome: "completed", session_id: "sess-1", usage: { input_tokens: 120, output_tokens: 45 } }));',
       ].join('\n'),
       'utf8'
     );
@@ -233,14 +235,17 @@ test('Tirion runner supervises CLI through Omega LocalSandbox without leaking pa
 
     const res = await surgeon.writeKillingTest({ worktreePath: dir, mutant });
     assert.equal(res.status, 'succeeded');
-    assert.equal(res.finalText, 'leaked=false');
+    assert.equal(res.finalText, 'leaked=false,gemini=false');
+    process.env.BREAKSHIFT_GEMINI = '1';
+    const optedIn = await surgeon.writeKillingTest({ worktreePath: dir, mutant });
+    assert.equal(optedIn.finalText, 'leaked=false,gemini=true');
     assert.equal(res.usage.input_tokens, 120);
 
     const parsedFallback = parseTirionResult('plain text reply');
     assert.equal(parsedFallback.outcome, 'text');
   } finally {
     surgeon?.dispose();
-    delete process.env.SUPER_SECRET_SHOULD_NOT_LEAK;
+    process.env = originalEnv;
     rmSync(dir, { recursive: true, force: true });
   }
 });

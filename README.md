@@ -37,6 +37,8 @@ npm start
 npm start -- --target /path/to/your-repo --delay-ms 15000 --hours 6.5
 ```
 
+For Gemini, configure Tirion to use `TIRION_GOOGLE_KEY` and set `BREAKSHIFT_GEMINI=1`. This passes the key, `HTTPS_PROXY`, and `SSL_CERT_FILE` to the configured Tirion executable. Use a trusted binary.
+
 ### Useful commands
 
 | Command | What it does |
