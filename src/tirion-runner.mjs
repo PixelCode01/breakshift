@@ -5,13 +5,15 @@ import {
   FileSubagentSessionStore,
   SubagentSupervisor,
 } from '@future-agi/omega-core/subagents';
+import { resolveExecutable } from './exec.mjs';
 
 /**
  * Probe whether the `tirion` CLI binary is available on this machine.
  */
 export function isTirionAvailable(tirionBin = 'tirion') {
+  const resolved = resolveExecutable(tirionBin);
   try {
-    execFileSync(tirionBin, ['--version'], {
+    execFileSync(resolved, ['--version'], {
       stdio: ['ignore', 'pipe', 'pipe'],
       timeout: 5000,
     });

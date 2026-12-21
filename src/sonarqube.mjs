@@ -7,8 +7,35 @@ const FORBIDDEN_PATTERNS = [
   { id: 'no-test-only', regex: /\b(?:test|it|describe)\.only\s*\(/, message: 'Leaves focused .only() test' },
   { id: 'no-test-skip', regex: /\b(?:test|it|describe)\.skip\s*\(/, message: 'Adds skipped .skip() test' },
   { id: 'no-empty-catch', regex: /catch\s*(?:\([^)]*\))?\s*\{\s*\}/, message: 'Contains empty catch block' },
-  { id: 'no-secret-literal', regex: /\b(?:api_key|api-key|apikey|secret|token|password)[\t ]*[:=][\t ]*['"][A-Za-z0-9_\-.]{16,128}['"]/i, message: 'Possible hardcoded secret literal' },
 ];
+
+const SECRET_KEYS = ['api_key', 'api-key', 'apikey', 'secret', 'token', 'password'];
+
+function hasHardcodedSecret(content) {
+  for (const line of content.split('\n')) {
+    const lower = line.toLowerCase();
+    for (const key of SECRET_KEYS) {
+      const idx = lower.indexOf(key);
+      if (idx === -1) {
+        continue;
+      }
+      const rest = line.slice(idx + key.length).trimStart();
+      if (!rest.startsWith(':') && !rest.startsWith('=')) {
+        continue;
+      }
+      const valuePart = rest.slice(1).trimStart();
+      const quote = valuePart[0];
+      if (quote !== '"' && quote !== "'") {
+        continue;
+      }
+      const endQuote = valuePart.indexOf(quote, 1);
+      if (endQuote >= 17 && endQuote <= 129) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
 /**
  * Lightweight pre-push static cleanliness audit for generated test files,
@@ -35,6 +62,9 @@ function checkPatterns(relFile, content, findings) {
     if (rule.regex.test(content)) {
       findings.push({ ruleId: rule.id, file: relFile, message: rule.message });
     }
+  }
+  if (hasHardcodedSecret(content)) {
+    findings.push({ ruleId: 'no-secret-literal', file: relFile, message: 'Possible hardcoded secret literal' });
   }
 }
 

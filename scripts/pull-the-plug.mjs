@@ -14,6 +14,9 @@ import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { resolveExecutable } from '../src/exec.mjs';
+
+const GIT_BIN = resolveExecutable('git');
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -40,9 +43,9 @@ async function main() {
 
   try {
     cpSync(resolve('sample-target'), targetDir, { recursive: true });
-    execFileSync('git', ['init', '-b', 'main'], { cwd: targetDir, stdio: 'ignore' });
-    execFileSync('git', ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'add', '.'], { cwd: targetDir, stdio: 'ignore' });
-    execFileSync('git', ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'commit', '-m', 'baseline'], { cwd: targetDir, stdio: 'ignore' });
+    execFileSync(GIT_BIN, ['init', '-b', 'main'], { cwd: targetDir, stdio: 'ignore' });
+    execFileSync(GIT_BIN, ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'add', '.'], { cwd: targetDir, stdio: 'ignore' });
+    execFileSync(GIT_BIN, ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'commit', '-m', 'baseline'], { cwd: targetDir, stdio: 'ignore' });
 
     process.stdout.write('--- PHASE 1: Starting BreakShift ---\n');
     const child = spawn(

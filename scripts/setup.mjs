@@ -8,10 +8,14 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { resolveExecutable } from '../src/exec.mjs';
+
+const GIT_BIN = resolveExecutable('git');
 
 function hasBinary(cmd, args = ['--version']) {
+  const resolved = resolveExecutable(cmd);
   try {
-    execFileSync(cmd, args, { stdio: 'ignore', timeout: 5000 });
+    execFileSync(resolved, args, { stdio: 'ignore', timeout: 5000 });
     return true;
   } catch (error) {
     void error;
@@ -33,10 +37,10 @@ function main() {
   }
 
   if (existsSync(sampleDir) && !existsSync(join(sampleDir, '.git'))) {
-    execFileSync('git', ['init', '-b', 'main'], { cwd: sampleDir, stdio: 'ignore' });
-    execFileSync('git', ['add', '.'], { cwd: sampleDir, stdio: 'ignore' });
+    execFileSync(GIT_BIN, ['init', '-b', 'main'], { cwd: sampleDir, stdio: 'ignore' });
+    execFileSync(GIT_BIN, ['add', '.'], { cwd: sampleDir, stdio: 'ignore' });
     execFileSync(
-      'git',
+      GIT_BIN,
       ['-c', 'user.name=BreakShift', '-c', 'user.email=breakshift@users.noreply.github.com', 'commit', '-m', 'baseline'],
       { cwd: sampleDir, stdio: 'ignore' }
     );

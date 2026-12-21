@@ -1,9 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { resolveExecutable } from './exec.mjs';
+
+const GIT_BIN = resolveExecutable('git');
+const GH_BIN = resolveExecutable('gh');
 
 function runGit(cwd, args) {
-  return execFileSync('git', args, {
+  return execFileSync(GIT_BIN, args, {
     cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -66,7 +70,7 @@ function checkBranchExists(targetRepo, branchName) {
 }
 
 function runGitRaw(cwd, args) {
-  return execFileSync('git', args, {
+  return execFileSync(GIT_BIN, args, {
     cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -134,7 +138,7 @@ export function removeWorktree(targetRepo, worktreePath) {
 export function pushAndOpenDraftPr({ worktreePath, branchName, title, bodyFile }) {
   runGit(worktreePath, ['push', '-u', 'origin', branchName]);
   return execFileSync(
-    'gh',
+    GH_BIN,
     ['pr', 'create', '--draft', '--head', branchName, '--title', title, '--body-file', bodyFile],
     { cwd: worktreePath, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
   ).trim();
