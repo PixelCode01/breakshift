@@ -130,3 +130,12 @@ export function removeWorktree(targetRepo, worktreePath) {
   }
   runGit(targetRepo, ['worktree', 'remove', '--force', worktreePath]);
 }
+
+export function pushAndOpenDraftPr({ worktreePath, branchName, title, bodyFile }) {
+  runGit(worktreePath, ['push', '-u', 'origin', branchName]);
+  return execFileSync(
+    'gh',
+    ['pr', 'create', '--draft', '--head', branchName, '--title', title, '--body-file', bodyFile],
+    { cwd: worktreePath, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  ).trim();
+}

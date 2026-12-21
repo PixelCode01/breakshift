@@ -279,7 +279,7 @@ test('morning report renders honest failures, recoveries, and escapes HTML', () 
     assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
 
     const written = writeMorningReports(dir, state, { chainVerification: { valid: true, checkedEntries: 3 } });
-    assert.ok(readFileSync(written.htmlPath, 'utf8').includes('BreakShift Morning Report'));
+    assert.ok(readFileSync(written.htmlPath, 'utf8').includes('BreakShift morning report'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

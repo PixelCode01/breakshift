@@ -66,6 +66,7 @@ function buildConfig(flags) {
     sonarToken: process.env.SONAR_TOKEN ?? '',
     sonarBranch: process.env.SONAR_BRANCH ?? 'main',
     discordWebhookUrl: process.env.DISCORD_WEBHOOK_URL ?? '',
+    openPr: (flags['open-pr'] ?? process.env.BREAKSHIFT_OPEN_PR ?? 'false') === 'true',
     runsDir,
   };
 }

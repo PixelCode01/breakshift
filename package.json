@@ -11,6 +11,7 @@
     "breakshift": "./src/cli.mjs"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "start": "node src/cli.mjs run",
     "status": "node src/cli.mjs status",
     "report": "node src/cli.mjs report",

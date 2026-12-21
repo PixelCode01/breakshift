@@ -16,6 +16,7 @@ import {
   commitVerifiedTest,
   ensureWorktree,
   getChangedFiles,
+  pushAndOpenDraftPr,
   recoverDirtyWorktree,
   restoreFile,
 } from './worktree.mjs';
@@ -291,6 +292,20 @@ export async function runBreakShift(config) {
     if (config.discordWebhookUrl) {
       const sent = await postDiscordSummary(config.discordWebhookUrl, reports.markdown);
       logger.log('report', sent ? 'Morning report posted to Discord webhook.' : 'Discord webhook returned non-OK status.');
+    }
+
+    if (config.openPr && state.stats.killedByTirion > 0) {
+      try {
+        const prUrl = pushAndOpenDraftPr({
+          worktreePath: wt.worktreePath,
+          branchName: state.targetBranch,
+          title: `test(breakshift): kill ${state.stats.killedByTirion} surviving mutant(s)`,
+          bodyFile: reports.mdPath,
+        });
+        logger.log('report', `Opened draft PR: ${prUrl}`);
+      } catch (error) {
+        logger.log('report', `Could not open draft PR: ${error.message}`);
+      }
     }
 
     return { state, reports, chainVerification, sonarCloud };

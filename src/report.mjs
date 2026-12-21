@@ -41,16 +41,13 @@ function buildHonestFailures(state) {
         id: item.id,
         file: `${item.file}:${item.line}`,
         outcome: item.outcome,
-        reason: item.reason ?? 'No detail recorded',
+        reason: item.reason ?? 'no detail recorded',
       });
     }
   }
   return failures;
 }
 
-/**
- * Generate a brutally honest, crisp Markdown morning report.
- */
 export function buildMorningReportMarkdown(state, meta = {}) {
   const { beforePct, afterPct, deltaPct } = computeScores(state.stats);
   const duration = formatDuration(state.startedAt, state.updatedAt);
@@ -61,33 +58,32 @@ export function buildMorningReportMarkdown(state, meta = {}) {
     .slice(0, 8);
 
   const lines = [
-    '# BreakShift Morning Report',
+    '# BreakShift morning report',
     '',
-    `> **Shift ID:** \`${state.shiftId}\` · **Duration:** ${duration} · **Branch:** \`${state.targetBranch ?? 'n/a'}\``,
+    `Shift \`${state.shiftId}\` · ${duration} · branch \`${state.targetBranch ?? 'n/a'}\``,
     '',
-    '## While you slept',
-    `- **Bugs injected (mutants tested):** ${state.stats.totalMutants}`,
-    `- **Already caught by your tests:** ${state.stats.killedByExisting}`,
-    `- **Slipped past your tests (survived!):** ${state.stats.survived}`,
-    `- **Fixed by Tirion & promoted:** ${state.stats.killedByTirion}`,
-    `- **Mutation score:** **${beforePct}% → ${afterPct}%** (${deltaPct >= 0 ? '+' : ''}${deltaPct} pts)`,
-    `- **Crash recoveries survived:** ${state.crashCount}`,
-    `- **Omega hash-chained ledger:** ${chainValid ? `VALID (${meta.chainVerification?.checkedEntries ?? 0} entries)` : 'WARNING — check ledger!'}`,
-    `- **SonarQube Cloud gate:** ${meta.sonarCloud?.status ?? 'UNCONFIGURED'}`,
+    `- Mutants tested: **${state.stats.totalMutants}**`,
+    `- Caught by existing tests: **${state.stats.killedByExisting}**`,
+    `- Survived (missed by tests): **${state.stats.survived}**`,
+    `- Fixed by Tirion: **${state.stats.killedByTirion}**`,
+    `- Mutation score: **${beforePct}% → ${afterPct}%** (${deltaPct >= 0 ? '+' : ''}${deltaPct} pts)`,
+    `- Crash recoveries: **${state.crashCount}**`,
+    `- Ledger check: **${chainValid ? `valid (${meta.chainVerification?.checkedEntries ?? 0} entries)` : 'check failed'}**`,
+    `- SonarQube gate: **${meta.sonarCloud?.status ?? 'unconfigured'}**`,
     '',
   ];
 
   if (state.recoveries.length > 0) {
-    lines.push('## Pull-the-plug / Crash recoveries');
+    lines.push('## Recoveries');
     for (const rec of state.recoveries) {
-      lines.push(`- **${rec.recoveredAt}** — ${rec.message}`);
+      lines.push(`- \`${rec.recoveredAt}\` — ${rec.message}`);
     }
     lines.push('');
   }
 
-  lines.push('## Honest failures & what I refused to merge');
+  lines.push('## Rejected or skipped');
   if (failures.length === 0) {
-    lines.push('- None in this run — every attempted fix cleared verification and SonarQube.');
+    lines.push('- None.');
   } else {
     for (const f of failures.slice(0, 12)) {
       lines.push(`- \`${f.id}\` (${f.file}) — **${f.outcome}**: ${f.reason}`);
@@ -96,16 +92,16 @@ export function buildMorningReportMarkdown(state, meta = {}) {
   lines.push('');
 
   if (topSurvivors.length > 0) {
-    lines.push('## Sneakiest bugs your tests missed');
+    lines.push('## Surviving mutants');
     for (const s of topSurvivors) {
-      lines.push(`- \`${s.file}:${s.line}\` (\`${s.original}\` → \`${s.mutated}\`) — **${s.outcome}**`);
+      lines.push(`- \`${s.file}:${s.line}\` (\`${s.original}\` → \`${s.mutated}\`) — ${s.outcome}`);
     }
     lines.push('');
   }
 
   if (state.stats.tirionCalls > 0) {
     lines.push('## Tirion usage');
-    lines.push(`- Calls: ${state.stats.tirionCalls} · Tokens in: ${state.stats.tirionTokensInput} · Tokens out: ${state.stats.tirionTokensOutput}`);
+    lines.push(`- Calls: ${state.stats.tirionCalls} · in: ${state.stats.tirionTokensInput} · out: ${state.stats.tirionTokensOutput}`);
     lines.push('');
   }
 
@@ -113,8 +109,7 @@ export function buildMorningReportMarkdown(state, meta = {}) {
 }
 
 /**
- * Generate a self-contained, dark-mode editorial HTML morning report
- * designed for demo videos and the Best Morning Report bonus prize.
+ * Plain, scannable HTML morning report styled like an engineering status sheet.
  */
 export function buildMorningReportHtml(state, meta = {}) {
   const { beforePct, afterPct, deltaPct } = computeScores(state.stats);
@@ -125,29 +120,29 @@ export function buildMorningReportHtml(state, meta = {}) {
 
   const recoveryRows = state.recoveries.length
     ? state.recoveries
-      .map((r) => `<li><span class="mono">${escapeHtml(r.recoveredAt.slice(11, 19))}Z</span> ${escapeHtml(r.message)}</li>`)
+      .map((r) => `<li><code>${escapeHtml(r.recoveredAt.slice(11, 19))}Z</code> ${escapeHtml(r.message)}</li>`)
       .join('')
-    : '<li class="muted">Zero crashes during this shift. Clean overnight run.</li>';
+    : '<li class="muted">No crashes during this run.</li>';
 
   const failureRows = failures.length
     ? failures
       .slice(0, 12)
-      .map((f) => `<tr><td class="mono">${escapeHtml(f.file)}</td><td><span class="pill warn">${escapeHtml(f.outcome)}</span></td><td>${escapeHtml(f.reason)}</td></tr>`)
+      .map((f) => `<tr><td><code>${escapeHtml(f.file)}</code></td><td>${escapeHtml(f.outcome)}</td><td>${escapeHtml(f.reason)}</td></tr>`)
       .join('')
-    : '<tr><td colspan="3" class="muted">Nothing was refused or skipped during this run.</td></tr>';
+    : '<tr><td colspan="3" class="muted">Nothing was rejected or skipped.</td></tr>';
 
   const mutantRows = highlights
     .map((m) => {
-      const badgeClass = m.outcome === 'killed_by_tirion'
-        ? 'good'
+      const cls = m.outcome === 'killed_by_tirion'
+        ? 'tag-ok'
         : m.outcome === 'killed_by_existing'
-          ? 'neutral'
-          : 'warn';
+          ? 'tag-dim'
+          : 'tag-warn';
       return `<tr>
-        <td class="mono">${escapeHtml(m.id)}</td>
-        <td class="mono">${escapeHtml(m.file)}:${escapeHtml(m.line)}</td>
-        <td class="mono diff"><span>${escapeHtml(m.original)}</span> &rarr; <strong>${escapeHtml(m.mutated)}</strong></td>
-        <td><span class="pill ${badgeClass}">${escapeHtml(m.outcome)}</span></td>
+        <td><code>${escapeHtml(m.id)}</code></td>
+        <td><code>${escapeHtml(m.file)}:${escapeHtml(m.line)}</code></td>
+        <td><code>${escapeHtml(m.original)} &rarr; ${escapeHtml(m.mutated)}</code></td>
+        <td><span class="tag ${cls}">${escapeHtml(m.outcome)}</span></td>
       </tr>`;
     })
     .join('');
@@ -157,94 +152,109 @@ export function buildMorningReportHtml(state, meta = {}) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BreakShift Morning Report</title>
+  <title>BreakShift morning report</title>
   <style>
-    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --good:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
+    :root {
+      --bg: #ffffff; --surface: #f7f7f5; --line: #e4e4e0;
+      --ink: #1a1a19; --muted: #666660;
+      --ok: #1a7f37; --ok-bg: #dafbe1;
+      --warn: #9a6700; --warn-bg: #fff8c5;
+      --base: #2b5c8f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110; --surface: #1a1a18; --line: #2e2e2a;
+        --ink: #efefec; --muted: #999990;
+        --ok: #4ac26b; --ok-bg: #132c1b;
+        --warn: #d4a72c; --warn-bg: #2f260c;
+        --base: #5b9bd5;
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    .wrap { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
-    header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:20px; }
-    h1 { margin:0; font-size:28px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:14px; margin-top:4px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin:24px 0; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
-    .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
-    .val { font-size:28px; font-weight:700; margin-top:6px; }
-    .good-txt { color:var(--good); }
-    .warn-txt { color:var(--warn); }
-    .accent-txt { color:var(--accent); }
-    section { margin-top:26px; }
-    h2 { font-size:17px; margin:0 0 12px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; }
-    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid var(--border); }
-    .pill.good { color:var(--good); border-color:#238636; background:#0d2818; }
-    .pill.warn { color:var(--warn); border-color:#9e6a03; background:#2b2109; }
-    .pill.neutral { color:var(--muted); }
-    .muted { color:var(--muted); }
-    .bar { height:10px; border-radius:999px; background:#21262d; overflow:hidden; margin-top:10px; display:flex; }
-    .bar-base { background:#388bfd; height:100%; }
-    .bar-gain { background:#3fb950; height:100%; }
-    ul { margin:0; padding-left:18px; }
-    li { margin-bottom:6px; }
-    .diff span { color:var(--bad); }
-    footer { margin-top:36px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); }
+    .tag-ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+    .tag-warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+    .tag-dim { color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 24px 0; }
+    .stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+    .stat-k { font-size: 12px; color: var(--muted); }
+    .stat-v { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .bar-wrap { padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 28px; }
+    .bar { height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; display: flex; margin-top: 8px; }
+    .bar-base { background: var(--base); height: 100%; }
+    .bar-gain { background: var(--ok); height: 100%; }
+    section { margin-top: 28px; }
+    h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; font-weight: 500; color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>&#9749; BreakShift Morning Report</h1>
-        <div class="sub">Shift <span class="mono">${escapeHtml(state.shiftId)}</span> &middot; Duration ${escapeHtml(duration)} &middot; Branch <span class="mono">${escapeHtml(state.targetBranch ?? 'n/a')}</span></div>
+        <h1>BreakShift morning report</h1>
+        <div class="meta"><code>${escapeHtml(state.shiftId)}</code> &middot; ${escapeHtml(duration)} &middot; branch <code>${escapeHtml(state.targetBranch ?? 'n/a')}</code></div>
       </div>
-      <div>
-        <span class="pill ${chainValid ? 'good' : 'warn'}">Omega Ledger: ${chainValid ? `VALID (${escapeHtml(meta.chainVerification?.checkedEntries ?? 0)})` : 'CHECK'}</span>
-        <span class="pill ${meta.sonarCloud?.passed ? 'good' : 'neutral'}">SonarQube: ${escapeHtml(meta.sonarCloud?.status ?? 'LOCAL')}</span>
+      <div class="badges">
+        <span class="tag ${chainValid ? 'tag-ok' : 'tag-warn'}">ledger: ${chainValid ? `valid (${escapeHtml(meta.chainVerification?.checkedEntries ?? 0)})` : 'check'}</span>
+        <span class="tag ${meta.sonarCloud?.passed ? 'tag-ok' : 'tag-dim'}">sonar: ${escapeHtml(meta.sonarCloud?.status ?? 'local')}</span>
       </div>
     </header>
 
-    <div class="grid">
-      <div class="card"><div class="label">Bugs Injected</div><div class="val">${escapeHtml(state.stats.totalMutants)}</div></div>
-      <div class="card"><div class="label">Missed by Tests</div><div class="val warn-txt">${escapeHtml(state.stats.survived)}</div></div>
-      <div class="card"><div class="label">Killed by Tirion</div><div class="val good-txt">${escapeHtml(state.stats.killedByTirion)}</div></div>
-      <div class="card"><div class="label">Mutation Score</div><div class="val accent-txt">${escapeHtml(beforePct)}% &rarr; ${escapeHtml(afterPct)}%</div></div>
-      <div class="card"><div class="label">Crash Recoveries</div><div class="val">${escapeHtml(state.crashCount)}</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Mutants tested</div><div class="stat-v">${escapeHtml(state.stats.totalMutants)}</div></div>
+      <div class="stat"><div class="stat-k">Survived</div><div class="stat-v">${escapeHtml(state.stats.survived)}</div></div>
+      <div class="stat"><div class="stat-k">Fixed by Tirion</div><div class="stat-v">${escapeHtml(state.stats.killedByTirion)}</div></div>
+      <div class="stat"><div class="stat-k">Score</div><div class="stat-v">${escapeHtml(beforePct)}% &rarr; ${escapeHtml(afterPct)}%</div></div>
+      <div class="stat"><div class="stat-k">Recoveries</div><div class="stat-v">${escapeHtml(state.crashCount)}</div></div>
     </div>
 
-    <div class="card">
-      <div class="label">Overnight mutation coverage gain (+${escapeHtml(deltaPct)} pts)</div>
+    <div class="bar-wrap">
+      <div class="meta">Mutation score change: <strong>+${escapeHtml(deltaPct)} pts</strong> (blue = caught before, green = killed by Tirion)</div>
       <div class="bar">
         <div class="bar-base" style="width:${escapeHtml(beforePct)}%"></div>
         <div class="bar-gain" style="width:${escapeHtml(Math.max(0, afterPct - beforePct))}%"></div>
       </div>
-      <div class="sub" style="margin-top:8px;">Blue: already killed by existing tests (${escapeHtml(beforePct)}%) &middot; Green: newly killed by Tirion + verified by Omega Gatekeeper</div>
     </div>
 
-    <section class="card">
-      <h2>Honest Failures &amp; Refused Changes</h2>
+    <section>
+      <h2>Rejected or skipped</h2>
       <table>
-        <thead><tr><th>Location</th><th>Decision</th><th>Why BreakShift refused / skipped</th></tr></thead>
+        <thead><tr><th>Location</th><th>Outcome</th><th>Reason</th></tr></thead>
         <tbody>${failureRows}</tbody>
       </table>
     </section>
 
-    <section class="card">
-      <h2>Crash / Pull-the-Plug Recoveries</h2>
+    <section>
+      <h2>Crash recoveries</h2>
       <ul>${recoveryRows}</ul>
     </section>
 
-    <section class="card">
-      <h2>Recent Mutant Activity (last 20)</h2>
+    <section>
+      <h2>Recent mutants (last 20)</h2>
       <table>
-        <thead><tr><th>Mutant</th><th>File</th><th>Sabotage</th><th>Outcome</th></tr></thead>
+        <thead><tr><th>ID</th><th>File</th><th>Change</th><th>Result</th></tr></thead>
         <tbody>${mutantRows || '<tr><td colspan="4" class="muted">No mutants completed yet.</td></tr>'}</tbody>
       </table>
     </section>
 
-    <footer>Generated honestly by BreakShift &middot; Orchestrated by Future AGI Omega &middot; Surgical fixes by Sonar Tirion &middot; Verified with SonarQube.</footer>
+    <footer>BreakShift &middot; Future AGI Omega &middot; Sonar Tirion &middot; SonarQube</footer>
   </div>
 </body>
 </html>

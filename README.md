@@ -1,99 +1,99 @@
-# BreakShift — Overnight Mutation-Testing Crew
+# BreakShift
 
-> **While you sleep, your AI agents try to sabotage your codebase with tiny realistic bugs. Every bug your tests *miss*, Sonar Tirion writes a surgical regression test to kill it — verified by Future AGI Omega's anti-theater promotion kernel and SonarQube Cloud.**
+Overnight mutation testing that actually fixes what it finds.
 
-Most repos have "80% test coverage" that lies — tests *run* lines without *asserting* behavior. **BreakShift** turns mutation testing into a crash-resilient, trustworthy night shift.
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    S["1. Saboteur (Acorn AST)"] -->|"Mutant survives"| T["2. Surgeon (Tirion --prompt)"]
-    T -->|"New test only"| G["3. Gatekeeper (Omega Kernel)"]
-    G -->|"Mutant fails + clean passes + Sonar OK"| C["Commit on branch + Proof Receipt"]
-    G -->|"Any check fails"| R["Rollback + Honest Rejection"]
-    C --> L["SHA-256 Promotion Ledger"]
-    R --> L
-    L --> M["Morning Report (HTML + MD + Discord)"]
-```
-
-### How Omega, Tirion & SonarQube work together
-- **Future AGI Omega (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`):**
-  - `SubagentSupervisor` + `FileSubagentSessionStore` + `LocalSandbox` (`inheritEnv: false`) supervises every headless `tirion --prompt` call with timeouts, secret isolation, and stale-session sweeping after crashes.
-  - `createGroundTruthContract` + `createGroundTruthReceipt` + `decidePromotion` enforces **independent verification** (Tirion produces the test; Gatekeeper executes it against both mutated & clean code — never self-graded) plus an add-only **`sonarqube_quality_gate_passed`** custom rule.
-  - `createOmegaEvidenceProofReceipt` + `FileOmegaProofReceiptStore` archives immutable evidence for every decision.
-  - `createPromotionLedger` writes every promote **and** every refusal to a **SHA-256 hash-chained JSONL ledger** (`runs/promotion-ledger.jsonl`) that survives torn writes on `SIGKILL` and detects tampering.
-  - `FileMemoryStore` persists surviving mutant patterns and crash-recovery episodes across restarts.
-- **Sonar Tirion:** Built with Tirion and invoked headlessly via `tirion --prompt ... --cd <worktree> --format result-json --timeout <sec>` to write minimal regression tests only (never modifying production source files).
-- **SonarQube Cloud:** Enforces the hackathon Quality Gate on `main` and gates every promoted test file via static anti-smell checks + SonarQube Cloud Web API verification.
-- **Crash-safe `git worktree`:** Every mutation runs inside an isolated git worktree on `breakshift/night-YYYY-MM-DD`. If someone kills the process (`SIGKILL`) mid-mutant, restarting cleanly rolls back the dirty worktree, sweeps stale Tirion sessions, logs the recovery, and resumes from the exact next mutant — **never repeating finished work**.
+Most test suites hit "80% coverage" by calling functions without asserting edge cases. BreakShift runs while you sleep: it injects small, realistic bugs into your JS/TS repo inside an isolated git worktree, checks whether your tests catch them, and hands the ones that slip through to **Sonar Tirion** to write a focused regression test. Nothing gets kept unless **Future AGI Omega's** verification gate and **SonarQube** both pass.
 
 ---
 
-## Quick Start
+## How it works
 
-Requires **Node.js >= 22.18.0** and **Git**.
+1. **Saboteur** (`src/mutator.mjs`) parses your source files with Acorn and generates small AST mutations (`>=` -> `>`, `===` -> `!==`, `&&` -> `||`, `true` -> `false`, `+` -> `-`). Boundary and equality checks run first.
+2. **Surgeon** (`src/tirion-runner.mjs`) passes each surviving mutant to `tirion --prompt` inside Omega's `SubagentSupervisor` + `LocalSandbox` (`inheritEnv: false`, so your parent env secrets stay out). Tirion is only allowed to edit test files.
+3. **Gatekeeper** (`src/gatekeeper.mjs`) re-runs the test suite twice — the new test must **fail** on the mutated code and **pass** on the clean code — runs a static check matching core SonarQube rules, and records every promote and every refusal in a SHA-256 hash-chained JSONL ledger (`runs/promotion-ledger.jsonl`).
+
+If the process gets killed mid-mutant (`SIGKILL`, laptop sleep, crash), the next run sweeps stale Tirion sessions, resets the dirty worktree, skips completed mutants, and picks up where it left off. Your main working tree is never touched.
+
+---
+
+## Quick start
+
+Needs **Node.js >= 22.18** and **Git**. For real overnight fixes, install and sign in to [Tirion](https://www.tirioncode.com/) (`tirion doctor`).
 
 ```bash
 npm install
-cp .env.example .env
+npm run setup
 ```
 
-Initialize the bundled sample target repo (or point `BREAKSHIFT_TARGET_REPO` in `.env` at any real JS/MJS repo you own):
+`npm run setup` creates `.env` from `.env.example` and initializes `sample-target/` as a git repo so you can run immediately without extra commands.
 
 ```bash
-git -C sample-target init -b main
-git -C sample-target add .
-git -C sample-target commit -m "baseline"
+# Run on the bundled sample repo
+npm start
+
+# Or point it at any JS/MJS repo you own
+npm start -- --target /path/to/your-repo --delay-ms 15000 --hours 6.5
 ```
 
-### Run the real overnight shift (with Tirion)
-Ensure `tirion` is installed and authenticated (`tirion doctor`), then start:
+### Useful commands
 
-```bash
-npm start -- --target ./sample-target --mode tirion --delay-ms 15000 --hours 6.5
-```
-
-### Other commands
-```bash
-npm test                  # Run full unit + Omega integration + e2e test suite
-npm run test:coverage     # Generate coverage/lcov.info for SonarQube Cloud
-npm run pull-plug-demo    # Run real SIGKILL pull-the-plug crash-recovery proof
-npm run status            # Inspect checkpoint progress
-npm run verify-ledger     # Verify SHA-256 hash chain integrity of Omega ledger
-npm run report            # Regenerate runs/morning-report.{html,md}
-```
+| Command | What it does |
+|---|---|
+| `npm start` | Start or resume the shift (reads `runs/checkpoint.json`) |
+| `npm run status` | Show completed/remaining mutants and crash count |
+| `npm run report` | Regenerate `runs/morning-report.html` and `.md` |
+| `npm run verify-ledger` | Check SHA-256 integrity of `runs/promotion-ledger.jsonl` |
+| `npm run pull-plug-demo` | Kill the process with `SIGKILL` mid-mutant, dirty the worktree, restart, and verify clean recovery |
+| `npm test` | Run unit, Omega integration, and end-to-end tests |
+| `npm run test:coverage` | Generate `coverage/lcov.info` for SonarQube Cloud |
 
 ---
 
-## Outputs (in `runs/`)
-- `night-shift.log` — human-readable timestamped run log (for the 6+ hour requirement)
+## What you wake up to
+
+Everything lands in `runs/`:
+
+- `morning-report.html` / `morning-report.md` — mutation score before vs. after, crash recoveries, and an honest list of anything rejected or skipped
+- `night-shift.log` — timestamped plain-text log
 - `events.jsonl` — structured event log
-- `checkpoint.json` — atomically written (`fsync` + `rename`) state snapshot
-- `promotion-ledger.jsonl` — Omega SHA-256 hash-chained decision ledger (promotes + refusals)
-- `proof-receipts.json` — Omega validated evidence receipts
-- `tirion-sessions.json` — durable Omega subagent session records
-- `morning-report.html` / `morning-report.md` — honest morning summary (includes failures & crash recoveries)
+- `checkpoint.json` — atomic (`fsync` + `rename`) queue state
+- `promotion-ledger.jsonl` — Omega hash-chained record of every decision (including refusals)
+- `proof-receipts.json` — Omega evidence receipts
+- `tirion-sessions.json` — Omega subagent session records
 
 ---
 
-## 3-Minute Demo Video Outline
-1. **0:00–0:30** — Show Tirion building/iterating on BreakShift + SonarQube Cloud Quality Gate green on `main`.
-2. **0:30–1:15** — Run BreakShift on `sample-target`: Saboteur breaks `rateLimiter.mjs`, existing tests falsely pass!
-3. **1:15–1:55** — **Pull the plug:** `kill -9` mid-mutant, restart, watch dirty worktree auto-rollback, zero repeated mutants, resume from exact next mutant.
-4. **1:55–2:35** — Watch `tirion --prompt` write the boundary test, Gatekeeper verify kill + clean pass + SonarQube audit, commit, and append to the hash-chained ledger.
-5. **2:35–3:00** — Open `runs/morning-report.html` + run `npm run verify-ledger`.
+## Configuration
+
+Edit `.env` (copied from `.env.example`):
+
+- `BREAKSHIFT_TARGET_REPO` — repo to test (defaults to `./sample-target`)
+- `BREAKSHIFT_SOURCE_DIRS` — comma-separated folders to mutate (default: `src`)
+- `BREAKSHIFT_TEST_CMD` — test command (default: `node --test`)
+- `BREAKSHIFT_SURGEON_MODE` — `tirion` (real fixes) or `dry-run` (sabotage + report only)
+- `BREAKSHIFT_CYCLE_DELAY_MS` / `BREAKSHIFT_SHIFT_HOURS` — pacing for 6+ hour runs
+- `SONAR_PROJECT_KEY` / `SONAR_TOKEN` — optional read-only SonarQube Cloud quality gate check
+- `DISCORD_WEBHOOK_URL` — optional webhook to send the morning report
+- `BREAKSHIFT_OPEN_PR` — set to `true` to push the night-shift branch and open a draft PR via `gh` when done
 
 ---
 
-## AI Tools Disclosure
-Per Night Shift rules, list every AI coding tool used during development:
-- **Sonar Tirion** (primary build tool & runtime Surgeon agent via `tirion --prompt`)
-- **Antigravity** (used for initial project research, Omega v1.9.0 API verification, and starter scaffolding)
+## Demo outline (3 min)
+
+1. Show BreakShift in Tirion + passing SonarQube Cloud gate on `main`.
+2. Start a shift against `sample-target` and catch a surviving bug in `src/auth.mjs`.
+3. Run `kill -9` mid-mutant, restart, and show the dirty worktree rolled back with zero repeated work.
+4. Let Tirion write a test for a survivor, watch Gatekeeper verify it and commit to the ledger.
+5. Open `runs/morning-report.html` and run `npm run verify-ledger`.
 
 ---
+
+## Tools used
+
+- **Sonar Tirion** — primary coding agent used to build/iterate and called at runtime via `tirion --prompt`
+- **Future AGI Omega** (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`) — subagent supervision, sandbox, proof receipts, promotion kernel, memory store, hash-chained ledger
+- **Antigravity** — used for initial Omega v1.9.0 API lookups and starter scaffolding
 
 ## License
-MIT — see [LICENSE](./LICENSE).
+
+MIT
