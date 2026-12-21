@@ -1,0 +1,9 @@
+{
+  "name": "breakshift-sample-target",
+  "version": "1.0.0",
+  "description": "Realistic sample backend utilities with high line coverage and subtle surviving mutants for BreakShift.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

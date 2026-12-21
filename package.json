@@ -1,0 +1,30 @@
+{
+  "name": "breakshift",
+  "version": "1.0.0",
+  "description": "Crash-resilient overnight mutation-testing crew built on Future AGI Omega, Sonar Tirion, and SonarQube Cloud.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "breakshift": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs run",
+    "status": "node src/cli.mjs status",
+    "report": "node src/cli.mjs report",
+    "verify-ledger": "node src/cli.mjs verify-ledger",
+    "pull-plug-demo": "node scripts/pull-the-plug.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "astring": "^1.9.0"
+  }
+}

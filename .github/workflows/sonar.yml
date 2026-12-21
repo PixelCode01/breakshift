@@ -1,0 +1,36 @@
+name: SonarQube Cloud & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run test:coverage
+      - run: npm run pull-plug-demo
+
+      - name: Check if SONAR_TOKEN is configured
+        id: sonar_cfg
+        env:
+          HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+        run: echo "enabled=${HAS_SONAR_TOKEN}" >> "$GITHUB_OUTPUT"
+
+      - name: SonarQube Cloud Scan
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
