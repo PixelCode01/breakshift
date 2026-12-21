@@ -19,7 +19,7 @@ jobs:
           node-version: "22.18.0"
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run test:coverage
       - run: npm run pull-plug-demo
 
@@ -31,6 +31,6 @@ jobs:
 
       - name: SonarQube Cloud Scan
         if: steps.sonar_cfg.outputs.enabled == 'true'
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@689fb39b34b9aa95ebc5f8f119343ddd51542402 # v4
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

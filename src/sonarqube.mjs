@@ -7,7 +7,7 @@ const FORBIDDEN_PATTERNS = [
   { id: 'no-test-only', regex: /\b(?:test|it|describe)\.only\s*\(/, message: 'Leaves focused .only() test' },
   { id: 'no-test-skip', regex: /\b(?:test|it|describe)\.skip\s*\(/, message: 'Adds skipped .skip() test' },
   { id: 'no-empty-catch', regex: /catch\s*(?:\([^)]*\))?\s*\{\s*\}/, message: 'Contains empty catch block' },
-  { id: 'no-secret-literal', regex: /(?:api[_-]?key|secret|token|password)\s*[:=]\s*['"][A-Za-z0-9_\-.]{16,}['"]/i, message: 'Possible hardcoded secret literal' },
+  { id: 'no-secret-literal', regex: /\b(?:api_key|api-key|apikey|secret|token|password)[\t ]*[:=][\t ]*['"][A-Za-z0-9_\-.]{16,128}['"]/i, message: 'Possible hardcoded secret literal' },
 ];
 
 /**

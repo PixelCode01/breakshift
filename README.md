@@ -1,5 +1,7 @@
 # BreakShift
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=PixelCode01_breakshift&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=PixelCode01_breakshift)
+
 Overnight mutation testing that actually fixes what it finds.
 
 Most test suites hit "80% coverage" by calling functions without asserting edge cases. BreakShift runs while you sleep: it injects small, realistic bugs into your JS/TS repo inside an isolated git worktree, checks whether your tests catch them, and hands the ones that slip through to **Sonar Tirion** to write a focused regression test. Nothing gets kept unless **Future AGI Omega's** verification gate and **SonarQube** both pass.
