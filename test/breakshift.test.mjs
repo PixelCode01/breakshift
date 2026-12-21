@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { applyMutantToSource, generateMutantsForSource } from '../src/mutator.mjs';
 import { acquireLock, createInitialState, loadOrCreateState, releaseLock, saveState } from '../src/state.mjs';
 import { auditGeneratedTestFiles, fetchSonarQualityGate } from '../src/sonarqube.mjs';
@@ -75,7 +75,7 @@ test('worktree isolation rolls back dirty crash artifacts without affecting main
   try {
     const repoDir = join(dir, 'repo');
     const wtRoot = join(dir, 'wt');
-    cpSync(resolve('sample-target'), repoDir, { recursive: true });
+    cpSync(resolve('sample-target'), repoDir, { recursive: true, filter: path => basename(path) !== '.git' });
     execFileSync('git', ['init', '-b', 'main'], { cwd: repoDir, stdio: 'ignore' });
     execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'add', '.'], { cwd: repoDir, stdio: 'ignore' });
     execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-m', 'init'], { cwd: repoDir, stdio: 'ignore' });

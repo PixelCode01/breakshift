@@ -92,9 +92,10 @@ Edit `.env` (copied from `.env.example`):
 
 ## Tools used
 
-- **Sonar Tirion** — primary coding agent used to build/iterate and called at runtime via `tirion --prompt`
+- **Sonar Tirion** — coding agent for regression tests via `tirion --prompt`
 - **Future AGI Omega** (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`) — subagent supervision, sandbox, proof receipts, promotion kernel, memory store, hash-chained ledger
 - **Antigravity** — used for initial Omega v1.9.0 API lookups and starter scaffolding
+- **Codex** — cloud setup, fixture fixes, and test verification
 
 ## License
 

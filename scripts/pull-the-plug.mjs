@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { resolveExecutable } from '../src/exec.mjs';
 
 const GIT_BIN = resolveExecutable('git');
@@ -42,7 +42,7 @@ async function main() {
   const cliPath = resolve('src/cli.mjs');
 
   try {
-    cpSync(resolve('sample-target'), targetDir, { recursive: true });
+    cpSync(resolve('sample-target'), targetDir, { recursive: true, filter: path => basename(path) !== '.git' });
     execFileSync(GIT_BIN, ['init', '-b', 'main'], { cwd: targetDir, stdio: 'ignore' });
     execFileSync(GIT_BIN, ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'add', '.'], { cwd: targetDir, stdio: 'ignore' });
     execFileSync(GIT_BIN, ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', 'commit', '-m', 'baseline'], { cwd: targetDir, stdio: 'ignore' });
