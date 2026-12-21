@@ -6,8 +6,42 @@ const FORBIDDEN_PATTERNS = [
   { id: 'no-new-function', regex: /\bnew\s+Function\s*\(/, message: 'Uses unsafe Function constructor' },
   { id: 'no-test-only', regex: /\b(?:test|it|describe)\.only\s*\(/, message: 'Leaves focused .only() test' },
   { id: 'no-test-skip', regex: /\b(?:test|it|describe)\.skip\s*\(/, message: 'Adds skipped .skip() test' },
-  { id: 'no-empty-catch', regex: /catch\s*(?:\([^)]*\))?\s*\{\s*\}/, message: 'Contains empty catch block' },
 ];
+
+function hasEmptyCatch(content) {
+  let from = 0;
+  while (from < content.length) {
+    const catchIdx = content.indexOf('catch', from);
+    if (catchIdx === -1) {
+      return false;
+    }
+    let cursor = catchIdx + 5;
+    while (cursor < content.length && (content[cursor] === ' ' || content[cursor] === '\t' || content[cursor] === '\n' || content[cursor] === '\r')) {
+      cursor += 1;
+    }
+    if (content[cursor] === '(') {
+      const closeParen = content.indexOf(')', cursor + 1);
+      if (closeParen === -1) {
+        return false;
+      }
+      cursor = closeParen + 1;
+      while (cursor < content.length && (content[cursor] === ' ' || content[cursor] === '\t' || content[cursor] === '\n' || content[cursor] === '\r')) {
+        cursor += 1;
+      }
+    }
+    if (content[cursor] === '{') {
+      let bodyCursor = cursor + 1;
+      while (bodyCursor < content.length && (content[bodyCursor] === ' ' || content[bodyCursor] === '\t' || content[bodyCursor] === '\n' || content[bodyCursor] === '\r')) {
+        bodyCursor += 1;
+      }
+      if (content[bodyCursor] === '}') {
+        return true;
+      }
+    }
+    from = catchIdx + 5;
+  }
+  return false;
+}
 
 const SECRET_KEYS = ['api_key', 'api-key', 'apikey', 'secret', 'token', 'password'];
 
@@ -62,6 +96,9 @@ function checkPatterns(relFile, content, findings) {
     if (rule.regex.test(content)) {
       findings.push({ ruleId: rule.id, file: relFile, message: rule.message });
     }
+  }
+  if (hasEmptyCatch(content)) {
+    findings.push({ ruleId: 'no-empty-catch', file: relFile, message: 'Contains empty catch block' });
   }
   if (hasHardcodedSecret(content)) {
     findings.push({ ruleId: 'no-secret-literal', file: relFile, message: 'Possible hardcoded secret literal' });
