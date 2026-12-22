@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BreakShift morning report</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f7f7f5; --line: #e4e4e0;
+      --ink: #1a1a19; --muted: #666660;
+      --ok: #1a7f37; --ok-bg: #dafbe1;
+      --warn: #9a6700; --warn-bg: #fff8c5;
+      --base: #2b5c8f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110; --surface: #1a1a18; --line: #2e2e2a;
+        --ink: #efefec; --muted: #999990;
+        --ok: #4ac26b; --ok-bg: #132c1b;
+        --warn: #d4a72c; --warn-bg: #2f260c;
+        --base: #5b9bd5;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); }
+    .tag-ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+    .tag-warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+    .tag-dim { color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 24px 0; }
+    .stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+    .stat-k { font-size: 12px; color: var(--muted); }
+    .stat-v { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .bar-wrap { padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 28px; }
+    .bar { height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; display: flex; margin-top: 8px; }
+    .bar-base { background: var(--base); height: 100%; }
+    .bar-gain { background: var(--ok); height: 100%; }
+    section { margin-top: 28px; }
+    h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; font-weight: 500; color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>BreakShift morning report</h1>
+        <div class="meta"><code>shift-2026-12-22T03-16-02-180Z</code> &middot; 6h 23m &middot; branch <code>breakshift/night-2026-12-22</code></div>
+      </div>
+      <div class="badges">
+        <span class="tag tag-ok">ledger: valid (0)</span>
+        <span class="tag tag-dim">sonar: UNCONFIGURED</span>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Mutants tested</div><div class="stat-v">47</div></div>
+      <div class="stat"><div class="stat-k">Survived</div><div class="stat-v">28</div></div>
+      <div class="stat"><div class="stat-k">Fixed by Tirion</div><div class="stat-v">0</div></div>
+      <div class="stat"><div class="stat-k">Score</div><div class="stat-v">40% &rarr; 40%</div></div>
+      <div class="stat"><div class="stat-k">Recoveries</div><div class="stat-v">0</div></div>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="meta">Mutation score change: <strong>+0 pts</strong> (blue = caught before, green = killed by Tirion)</div>
+      <div class="bar">
+        <div class="bar-base" style="width:40%"></div>
+        <div class="bar-gain" style="width:0%"></div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Rejected or skipped</h2>
+      <table>
+        <thead><tr><th>Location</th><th>Outcome</th><th>Reason</th></tr></thead>
+        <tbody><tr><td><code>src/auth.mjs:11</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:21</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:5</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:15</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:6</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:9</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:16</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/auth.mjs:21</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/pricing.mjs:5</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/pricing.mjs:13</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/pricing.mjs:17</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr><tr><td><code>src/pricing.mjs:22</code></td><td>skipped_no_surgeon</td><td>Running in dry-run mode (Tirion not invoked)</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Crash recoveries</h2>
+      <ul><li class="muted">No crashes during this run.</li></ul>
+    </section>
+
+    <section>
+      <h2>Recent mutants (last 20)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>File</th><th>Change</th><th>Result</th></tr></thead>
+        <tbody><tr>
+        <td><code>mut-ba8be0a04b</code></td>
+        <td><code>src/retry.mjs:9</code></td>
+        <td><code>true &rarr; false</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-c9f803b1f4</code></td>
+        <td><code>src/retry.mjs:6</code></td>
+        <td><code>false &rarr; true</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-389dc94dd1</code></td>
+        <td><code>src/retry.mjs:11</code></td>
+        <td><code>&amp;&amp; &rarr; ||</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-9a9c752c33</code></td>
+        <td><code>src/retry.mjs:8</code></td>
+        <td><code>=== &rarr; !==</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-a678e7e3f9</code></td>
+        <td><code>src/retry.mjs:19</code></td>
+        <td><code>&gt; &rarr; &gt;=</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-5f1f6cf799</code></td>
+        <td><code>src/retry.mjs:15</code></td>
+        <td><code>&lt;= &rarr; &lt;</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-d55ebbadec</code></td>
+        <td><code>src/retry.mjs:11</code></td>
+        <td><code>&lt; &rarr; &lt;=</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-fa36678c5c</code></td>
+        <td><code>src/retry.mjs:11</code></td>
+        <td><code>&gt;= &rarr; &gt;</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-52e15ac6af</code></td>
+        <td><code>src/retry.mjs:5</code></td>
+        <td><code>&gt;= &rarr; &gt;</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-12f5e5979b</code></td>
+        <td><code>src/rateLimiter.mjs:13</code></td>
+        <td><code>- &rarr; +</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-7b4832e08b</code></td>
+        <td><code>src/rateLimiter.mjs:11</code></td>
+        <td><code>- &rarr; +</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-3d254da8de</code></td>
+        <td><code>src/rateLimiter.mjs:5</code></td>
+        <td><code>- &rarr; +</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-860521949c</code></td>
+        <td><code>src/rateLimiter.mjs:14</code></td>
+        <td><code>&gt; &rarr; &gt;=</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-f6af76391f</code></td>
+        <td><code>src/rateLimiter.mjs:12</code></td>
+        <td><code>&gt; &rarr; &gt;=</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-2ea506a3f2</code></td>
+        <td><code>src/rateLimiter.mjs:7</code></td>
+        <td><code>&gt;= &rarr; &gt;</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-f0cc94f139</code></td>
+        <td><code>src/rateLimiter.mjs:6</code></td>
+        <td><code>&gt; &rarr; &gt;=</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-612e335b81</code></td>
+        <td><code>src/pricing.mjs:16</code></td>
+        <td><code>- &rarr; +</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-694d6e489c</code></td>
+        <td><code>src/pricing.mjs:21</code></td>
+        <td><code>true &rarr; false</code></td>
+        <td><span class="tag tag-dim">killed_by_existing</span></td>
+      </tr><tr>
+        <td><code>mut-355ead62ef</code></td>
+        <td><code>src/pricing.mjs:13</code></td>
+        <td><code>&amp;&amp; &rarr; ||</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr><tr>
+        <td><code>mut-c89447490d</code></td>
+        <td><code>src/pricing.mjs:5</code></td>
+        <td><code>|| &rarr; &amp;&amp;</code></td>
+        <td><span class="tag tag-warn">skipped_no_surgeon</span></td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <footer>BreakShift &middot; Future AGI Omega &middot; Sonar Tirion &middot; SonarQube</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{"timestamp":"2026-12-22T03:16:02.244Z","agent":"saboteur","message":"Queued 47 deterministic AST mutants across 4 file(s) on branch breakshift/night-2026-12-22."}
+{"timestamp":"2026-12-22T03:16:02.401Z","agent":"gatekeeper","message":"Baseline test suite PASSED in 156ms."}
+{"timestamp":"2026-12-22T03:16:02.523Z","agent":"saboteur","message":"SURVIVED mut-e9a8b167d5 (src/auth.mjs:11 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T03:16:02.526Z","agent":"surgeon","message":"Skipped mut-e9a8b167d5: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T03:24:22.747Z","agent":"saboteur","message":"KILLED mut-3127313fc3 (src/auth.mjs:5 `===` -> `!==`) in 110ms."}
+{"timestamp":"2026-12-22T03:32:42.930Z","agent":"saboteur","message":"KILLED mut-c9c8ee09f8 (src/auth.mjs:8 `!==` -> `===`) in 103ms."}
+{"timestamp":"2026-12-22T03:41:03.155Z","agent":"saboteur","message":"KILLED mut-bf9e337216 (src/auth.mjs:18 `===` -> `!==`) in 117ms."}
+{"timestamp":"2026-12-22T03:49:23.309Z","agent":"saboteur","message":"KILLED mut-41d3e7df3d (src/auth.mjs:18 `===` -> `!==`) in 106ms."}
+{"timestamp":"2026-12-22T03:57:43.470Z","agent":"saboteur","message":"KILLED mut-01adc8d667 (src/auth.mjs:21 `===` -> `!==`) in 98ms."}
+{"timestamp":"2026-12-22T04:06:03.673Z","agent":"saboteur","message":"SURVIVED mut-b64138af83 (src/auth.mjs:21 `===` -> `!==`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T04:06:03.674Z","agent":"surgeon","message":"Skipped mut-b64138af83: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T04:14:23.881Z","agent":"saboteur","message":"SURVIVED mut-894dbf2fdb (src/auth.mjs:5 `||` -> `&&`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T04:14:23.882Z","agent":"surgeon","message":"Skipped mut-894dbf2fdb: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T04:22:44.074Z","agent":"saboteur","message":"SURVIVED mut-30e0c0d21c (src/auth.mjs:15 `||` -> `&&`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T04:22:44.074Z","agent":"surgeon","message":"Skipped mut-30e0c0d21c: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T04:31:04.280Z","agent":"saboteur","message":"KILLED mut-228f7da77e (src/auth.mjs:18 `&&` -> `||`) in 103ms."}
+{"timestamp":"2026-12-22T04:39:24.448Z","agent":"saboteur","message":"KILLED mut-aff8369a3e (src/auth.mjs:21 `&&` -> `||`) in 104ms."}
+{"timestamp":"2026-12-22T04:47:44.607Z","agent":"saboteur","message":"KILLED mut-1200be6a21 (src/auth.mjs:5 `true` -> `false`) in 104ms."}
+{"timestamp":"2026-12-22T04:56:04.789Z","agent":"saboteur","message":"SURVIVED mut-3c5687aa00 (src/auth.mjs:6 `false` -> `true`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T04:56:04.790Z","agent":"surgeon","message":"Skipped mut-3c5687aa00: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T05:04:24.969Z","agent":"saboteur","message":"SURVIVED mut-b7258f106b (src/auth.mjs:9 `false` -> `true`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T05:04:24.969Z","agent":"surgeon","message":"Skipped mut-b7258f106b: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T05:12:45.177Z","agent":"saboteur","message":"SURVIVED mut-4f3eb86b2e (src/auth.mjs:16 `false` -> `true`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T05:12:45.177Z","agent":"surgeon","message":"Skipped mut-4f3eb86b2e: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T05:21:05.373Z","agent":"saboteur","message":"KILLED mut-6e4f1ba11f (src/auth.mjs:18 `true` -> `false`) in 103ms."}
+{"timestamp":"2026-12-22T05:29:25.545Z","agent":"saboteur","message":"KILLED mut-376d24e12d (src/auth.mjs:19 `true` -> `false`) in 105ms."}
+{"timestamp":"2026-12-22T05:37:45.748Z","agent":"saboteur","message":"SURVIVED mut-04df45e170 (src/auth.mjs:21 `true` -> `false`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T05:37:45.749Z","agent":"surgeon","message":"Skipped mut-04df45e170: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T05:46:05.957Z","agent":"saboteur","message":"SURVIVED mut-c6276bcf63 (src/pricing.mjs:5 `<=` -> `<`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T05:46:05.958Z","agent":"surgeon","message":"Skipped mut-c6276bcf63: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T05:54:26.163Z","agent":"saboteur","message":"SURVIVED mut-829edf776b (src/pricing.mjs:13 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T05:54:26.163Z","agent":"surgeon","message":"Skipped mut-829edf776b: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T06:02:46.356Z","agent":"saboteur","message":"SURVIVED mut-dbca317878 (src/pricing.mjs:17 `>=` -> `>`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T06:02:46.356Z","agent":"surgeon","message":"Skipped mut-dbca317878: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T06:11:06.538Z","agent":"saboteur","message":"SURVIVED mut-919128c634 (src/pricing.mjs:22 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T06:11:06.539Z","agent":"surgeon","message":"Skipped mut-919128c634: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T06:19:26.740Z","agent":"saboteur","message":"SURVIVED mut-9447fc8a91 (src/pricing.mjs:24 `>=` -> `>`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T06:19:26.741Z","agent":"surgeon","message":"Skipped mut-9447fc8a91: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T06:27:46.953Z","agent":"saboteur","message":"KILLED mut-862fd016e1 (src/pricing.mjs:9 `===` -> `!==`) in 104ms."}
+{"timestamp":"2026-12-22T06:36:07.049Z","agent":"omega","message":"Reached shift time cap (3.25h)."}
+{"timestamp":"2026-12-22T06:36:07.052Z","agent":"report","message":"Morning report written to /home/runner/work/breakshift/breakshift/runs/morning-report.html and /home/runner/work/breakshift/breakshift/runs/morning-report.md."}
+{"timestamp":"2026-12-22T06:36:07.052Z","agent":"omega","message":"Ledger chain verification: valid=true (0 entries)."}
+{"timestamp":"2026-12-22T06:36:29.686Z","agent":"omega","message":"Resuming shift shift-2026-12-22T03-16-02-180Z: 24 completed, 23 remaining."}
+{"timestamp":"2026-12-22T06:36:29.766Z","agent":"gatekeeper","message":"Baseline test suite PASSED in 79ms."}
+{"timestamp":"2026-12-22T06:36:29.844Z","agent":"saboteur","message":"SURVIVED mut-02ba479861 (src/pricing.mjs:13 `===` -> `!==`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T06:36:29.846Z","agent":"surgeon","message":"Skipped mut-02ba479861: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T06:44:50.014Z","agent":"saboteur","message":"KILLED mut-b4dd245764 (src/pricing.mjs:21 `===` -> `!==`) in 71ms."}
+{"timestamp":"2026-12-22T06:53:10.190Z","agent":"saboteur","message":"KILLED mut-e83febcc24 (src/pricing.mjs:5 `||` -> `&&`) in 68ms."}
+{"timestamp":"2026-12-22T07:01:30.371Z","agent":"saboteur","message":"SURVIVED mut-c89447490d (src/pricing.mjs:5 `||` -> `&&`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:01:30.372Z","agent":"surgeon","message":"Skipped mut-c89447490d: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T07:09:50.552Z","agent":"saboteur","message":"SURVIVED mut-355ead62ef (src/pricing.mjs:13 `&&` -> `||`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:09:50.553Z","agent":"surgeon","message":"Skipped mut-355ead62ef: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T07:18:10.716Z","agent":"saboteur","message":"KILLED mut-694d6e489c (src/pricing.mjs:21 `true` -> `false`) in 66ms."}
+{"timestamp":"2026-12-22T07:26:30.886Z","agent":"saboteur","message":"KILLED mut-612e335b81 (src/pricing.mjs:16 `-` -> `+`) in 69ms."}
+{"timestamp":"2026-12-22T07:34:51.047Z","agent":"saboteur","message":"SURVIVED mut-f0cc94f139 (src/rateLimiter.mjs:6 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:34:51.048Z","agent":"surgeon","message":"Skipped mut-f0cc94f139: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T07:43:11.211Z","agent":"saboteur","message":"SURVIVED mut-2ea506a3f2 (src/rateLimiter.mjs:7 `>=` -> `>`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:43:11.211Z","agent":"surgeon","message":"Skipped mut-2ea506a3f2: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T07:51:31.382Z","agent":"saboteur","message":"SURVIVED mut-f6af76391f (src/rateLimiter.mjs:12 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:51:31.382Z","agent":"surgeon","message":"Skipped mut-f6af76391f: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T07:59:51.513Z","agent":"saboteur","message":"SURVIVED mut-860521949c (src/rateLimiter.mjs:14 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T07:59:51.514Z","agent":"surgeon","message":"Skipped mut-860521949c: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T08:08:11.632Z","agent":"saboteur","message":"KILLED mut-3d254da8de (src/rateLimiter.mjs:5 `-` -> `+`) in 73ms."}
+{"timestamp":"2026-12-22T08:16:31.790Z","agent":"saboteur","message":"KILLED mut-7b4832e08b (src/rateLimiter.mjs:11 `-` -> `+`) in 66ms."}
+{"timestamp":"2026-12-22T08:24:51.973Z","agent":"saboteur","message":"KILLED mut-12f5e5979b (src/rateLimiter.mjs:13 `-` -> `+`) in 70ms."}
+{"timestamp":"2026-12-22T08:33:12.124Z","agent":"saboteur","message":"SURVIVED mut-52e15ac6af (src/retry.mjs:5 `>=` -> `>`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T08:33:12.124Z","agent":"surgeon","message":"Skipped mut-52e15ac6af: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T08:41:32.221Z","agent":"saboteur","message":"SURVIVED mut-fa36678c5c (src/retry.mjs:11 `>=` -> `>`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T08:41:32.222Z","agent":"surgeon","message":"Skipped mut-fa36678c5c: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T08:49:52.401Z","agent":"saboteur","message":"SURVIVED mut-d55ebbadec (src/retry.mjs:11 `<` -> `<=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T08:49:52.401Z","agent":"surgeon","message":"Skipped mut-d55ebbadec: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T08:58:12.940Z","agent":"saboteur","message":"SURVIVED mut-5f1f6cf799 (src/retry.mjs:15 `<=` -> `<`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T08:58:12.940Z","agent":"surgeon","message":"Skipped mut-5f1f6cf799: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T09:06:33.526Z","agent":"saboteur","message":"SURVIVED mut-a678e7e3f9 (src/retry.mjs:19 `>` -> `>=`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T09:06:33.526Z","agent":"surgeon","message":"Skipped mut-a678e7e3f9: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T09:14:53.639Z","agent":"saboteur","message":"SURVIVED mut-9a9c752c33 (src/retry.mjs:8 `===` -> `!==`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T09:14:53.639Z","agent":"surgeon","message":"Skipped mut-9a9c752c33: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T09:23:13.744Z","agent":"saboteur","message":"SURVIVED mut-389dc94dd1 (src/retry.mjs:11 `&&` -> `||`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T09:23:13.745Z","agent":"surgeon","message":"Skipped mut-389dc94dd1: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T09:31:33.920Z","agent":"saboteur","message":"KILLED mut-c9f803b1f4 (src/retry.mjs:6 `false` -> `true`) in 68ms."}
+{"timestamp":"2026-12-22T09:39:54.062Z","agent":"saboteur","message":"SURVIVED mut-ba8be0a04b (src/retry.mjs:9 `true` -> `false`) — handing off to Surgeon."}
+{"timestamp":"2026-12-22T09:39:54.063Z","agent":"surgeon","message":"Skipped mut-ba8be0a04b: Running in dry-run mode (Tirion not invoked)"}
+{"timestamp":"2026-12-22T09:39:54.067Z","agent":"report","message":"Morning report written to /home/runner/work/breakshift/breakshift/runs/morning-report.html and /home/runner/work/breakshift/breakshift/runs/morning-report.md."}
+{"timestamp":"2026-12-22T09:39:54.067Z","agent":"omega","message":"Ledger chain verification: valid=true (0 entries)."}

@@ -1,0 +1,84 @@
+2026-12-22T03:16:02.244Z [saboteur  ] Queued 47 deterministic AST mutants across 4 file(s) on branch breakshift/night-2026-12-22.
+2026-12-22T03:16:02.401Z [gatekeeper] Baseline test suite PASSED in 156ms.
+2026-12-22T03:16:02.523Z [saboteur  ] SURVIVED mut-e9a8b167d5 (src/auth.mjs:11 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T03:16:02.526Z [surgeon   ] Skipped mut-e9a8b167d5: Running in dry-run mode (Tirion not invoked)
+2026-12-22T03:24:22.747Z [saboteur  ] KILLED mut-3127313fc3 (src/auth.mjs:5 `===` -> `!==`) in 110ms.
+2026-12-22T03:32:42.930Z [saboteur  ] KILLED mut-c9c8ee09f8 (src/auth.mjs:8 `!==` -> `===`) in 103ms.
+2026-12-22T03:41:03.155Z [saboteur  ] KILLED mut-bf9e337216 (src/auth.mjs:18 `===` -> `!==`) in 117ms.
+2026-12-22T03:49:23.309Z [saboteur  ] KILLED mut-41d3e7df3d (src/auth.mjs:18 `===` -> `!==`) in 106ms.
+2026-12-22T03:57:43.470Z [saboteur  ] KILLED mut-01adc8d667 (src/auth.mjs:21 `===` -> `!==`) in 98ms.
+2026-12-22T04:06:03.673Z [saboteur  ] SURVIVED mut-b64138af83 (src/auth.mjs:21 `===` -> `!==`) — handing off to Surgeon.
+2026-12-22T04:06:03.674Z [surgeon   ] Skipped mut-b64138af83: Running in dry-run mode (Tirion not invoked)
+2026-12-22T04:14:23.881Z [saboteur  ] SURVIVED mut-894dbf2fdb (src/auth.mjs:5 `||` -> `&&`) — handing off to Surgeon.
+2026-12-22T04:14:23.882Z [surgeon   ] Skipped mut-894dbf2fdb: Running in dry-run mode (Tirion not invoked)
+2026-12-22T04:22:44.074Z [saboteur  ] SURVIVED mut-30e0c0d21c (src/auth.mjs:15 `||` -> `&&`) — handing off to Surgeon.
+2026-12-22T04:22:44.074Z [surgeon   ] Skipped mut-30e0c0d21c: Running in dry-run mode (Tirion not invoked)
+2026-12-22T04:31:04.280Z [saboteur  ] KILLED mut-228f7da77e (src/auth.mjs:18 `&&` -> `||`) in 103ms.
+2026-12-22T04:39:24.448Z [saboteur  ] KILLED mut-aff8369a3e (src/auth.mjs:21 `&&` -> `||`) in 104ms.
+2026-12-22T04:47:44.607Z [saboteur  ] KILLED mut-1200be6a21 (src/auth.mjs:5 `true` -> `false`) in 104ms.
+2026-12-22T04:56:04.789Z [saboteur  ] SURVIVED mut-3c5687aa00 (src/auth.mjs:6 `false` -> `true`) — handing off to Surgeon.
+2026-12-22T04:56:04.790Z [surgeon   ] Skipped mut-3c5687aa00: Running in dry-run mode (Tirion not invoked)
+2026-12-22T05:04:24.969Z [saboteur  ] SURVIVED mut-b7258f106b (src/auth.mjs:9 `false` -> `true`) — handing off to Surgeon.
+2026-12-22T05:04:24.969Z [surgeon   ] Skipped mut-b7258f106b: Running in dry-run mode (Tirion not invoked)
+2026-12-22T05:12:45.177Z [saboteur  ] SURVIVED mut-4f3eb86b2e (src/auth.mjs:16 `false` -> `true`) — handing off to Surgeon.
+2026-12-22T05:12:45.177Z [surgeon   ] Skipped mut-4f3eb86b2e: Running in dry-run mode (Tirion not invoked)
+2026-12-22T05:21:05.373Z [saboteur  ] KILLED mut-6e4f1ba11f (src/auth.mjs:18 `true` -> `false`) in 103ms.
+2026-12-22T05:29:25.545Z [saboteur  ] KILLED mut-376d24e12d (src/auth.mjs:19 `true` -> `false`) in 105ms.
+2026-12-22T05:37:45.748Z [saboteur  ] SURVIVED mut-04df45e170 (src/auth.mjs:21 `true` -> `false`) — handing off to Surgeon.
+2026-12-22T05:37:45.749Z [surgeon   ] Skipped mut-04df45e170: Running in dry-run mode (Tirion not invoked)
+2026-12-22T05:46:05.957Z [saboteur  ] SURVIVED mut-c6276bcf63 (src/pricing.mjs:5 `<=` -> `<`) — handing off to Surgeon.
+2026-12-22T05:46:05.958Z [surgeon   ] Skipped mut-c6276bcf63: Running in dry-run mode (Tirion not invoked)
+2026-12-22T05:54:26.163Z [saboteur  ] SURVIVED mut-829edf776b (src/pricing.mjs:13 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T05:54:26.163Z [surgeon   ] Skipped mut-829edf776b: Running in dry-run mode (Tirion not invoked)
+2026-12-22T06:02:46.356Z [saboteur  ] SURVIVED mut-dbca317878 (src/pricing.mjs:17 `>=` -> `>`) — handing off to Surgeon.
+2026-12-22T06:02:46.356Z [surgeon   ] Skipped mut-dbca317878: Running in dry-run mode (Tirion not invoked)
+2026-12-22T06:11:06.538Z [saboteur  ] SURVIVED mut-919128c634 (src/pricing.mjs:22 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T06:11:06.539Z [surgeon   ] Skipped mut-919128c634: Running in dry-run mode (Tirion not invoked)
+2026-12-22T06:19:26.740Z [saboteur  ] SURVIVED mut-9447fc8a91 (src/pricing.mjs:24 `>=` -> `>`) — handing off to Surgeon.
+2026-12-22T06:19:26.741Z [surgeon   ] Skipped mut-9447fc8a91: Running in dry-run mode (Tirion not invoked)
+2026-12-22T06:27:46.953Z [saboteur  ] KILLED mut-862fd016e1 (src/pricing.mjs:9 `===` -> `!==`) in 104ms.
+2026-12-22T06:36:07.049Z [omega     ] Reached shift time cap (3.25h).
+2026-12-22T06:36:07.052Z [report    ] Morning report written to /home/runner/work/breakshift/breakshift/runs/morning-report.html and /home/runner/work/breakshift/breakshift/runs/morning-report.md.
+2026-12-22T06:36:07.052Z [omega     ] Ledger chain verification: valid=true (0 entries).
+2026-12-22T06:36:29.686Z [omega     ] Resuming shift shift-2026-12-22T03-16-02-180Z: 24 completed, 23 remaining.
+2026-12-22T06:36:29.766Z [gatekeeper] Baseline test suite PASSED in 79ms.
+2026-12-22T06:36:29.844Z [saboteur  ] SURVIVED mut-02ba479861 (src/pricing.mjs:13 `===` -> `!==`) — handing off to Surgeon.
+2026-12-22T06:36:29.846Z [surgeon   ] Skipped mut-02ba479861: Running in dry-run mode (Tirion not invoked)
+2026-12-22T06:44:50.014Z [saboteur  ] KILLED mut-b4dd245764 (src/pricing.mjs:21 `===` -> `!==`) in 71ms.
+2026-12-22T06:53:10.190Z [saboteur  ] KILLED mut-e83febcc24 (src/pricing.mjs:5 `||` -> `&&`) in 68ms.
+2026-12-22T07:01:30.371Z [saboteur  ] SURVIVED mut-c89447490d (src/pricing.mjs:5 `||` -> `&&`) — handing off to Surgeon.
+2026-12-22T07:01:30.372Z [surgeon   ] Skipped mut-c89447490d: Running in dry-run mode (Tirion not invoked)
+2026-12-22T07:09:50.552Z [saboteur  ] SURVIVED mut-355ead62ef (src/pricing.mjs:13 `&&` -> `||`) — handing off to Surgeon.
+2026-12-22T07:09:50.553Z [surgeon   ] Skipped mut-355ead62ef: Running in dry-run mode (Tirion not invoked)
+2026-12-22T07:18:10.716Z [saboteur  ] KILLED mut-694d6e489c (src/pricing.mjs:21 `true` -> `false`) in 66ms.
+2026-12-22T07:26:30.886Z [saboteur  ] KILLED mut-612e335b81 (src/pricing.mjs:16 `-` -> `+`) in 69ms.
+2026-12-22T07:34:51.047Z [saboteur  ] SURVIVED mut-f0cc94f139 (src/rateLimiter.mjs:6 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T07:34:51.048Z [surgeon   ] Skipped mut-f0cc94f139: Running in dry-run mode (Tirion not invoked)
+2026-12-22T07:43:11.211Z [saboteur  ] SURVIVED mut-2ea506a3f2 (src/rateLimiter.mjs:7 `>=` -> `>`) — handing off to Surgeon.
+2026-12-22T07:43:11.211Z [surgeon   ] Skipped mut-2ea506a3f2: Running in dry-run mode (Tirion not invoked)
+2026-12-22T07:51:31.382Z [saboteur  ] SURVIVED mut-f6af76391f (src/rateLimiter.mjs:12 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T07:51:31.382Z [surgeon   ] Skipped mut-f6af76391f: Running in dry-run mode (Tirion not invoked)
+2026-12-22T07:59:51.513Z [saboteur  ] SURVIVED mut-860521949c (src/rateLimiter.mjs:14 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T07:59:51.514Z [surgeon   ] Skipped mut-860521949c: Running in dry-run mode (Tirion not invoked)
+2026-12-22T08:08:11.632Z [saboteur  ] KILLED mut-3d254da8de (src/rateLimiter.mjs:5 `-` -> `+`) in 73ms.
+2026-12-22T08:16:31.790Z [saboteur  ] KILLED mut-7b4832e08b (src/rateLimiter.mjs:11 `-` -> `+`) in 66ms.
+2026-12-22T08:24:51.973Z [saboteur  ] KILLED mut-12f5e5979b (src/rateLimiter.mjs:13 `-` -> `+`) in 70ms.
+2026-12-22T08:33:12.124Z [saboteur  ] SURVIVED mut-52e15ac6af (src/retry.mjs:5 `>=` -> `>`) — handing off to Surgeon.
+2026-12-22T08:33:12.124Z [surgeon   ] Skipped mut-52e15ac6af: Running in dry-run mode (Tirion not invoked)
+2026-12-22T08:41:32.221Z [saboteur  ] SURVIVED mut-fa36678c5c (src/retry.mjs:11 `>=` -> `>`) — handing off to Surgeon.
+2026-12-22T08:41:32.222Z [surgeon   ] Skipped mut-fa36678c5c: Running in dry-run mode (Tirion not invoked)
+2026-12-22T08:49:52.401Z [saboteur  ] SURVIVED mut-d55ebbadec (src/retry.mjs:11 `<` -> `<=`) — handing off to Surgeon.
+2026-12-22T08:49:52.401Z [surgeon   ] Skipped mut-d55ebbadec: Running in dry-run mode (Tirion not invoked)
+2026-12-22T08:58:12.940Z [saboteur  ] SURVIVED mut-5f1f6cf799 (src/retry.mjs:15 `<=` -> `<`) — handing off to Surgeon.
+2026-12-22T08:58:12.940Z [surgeon   ] Skipped mut-5f1f6cf799: Running in dry-run mode (Tirion not invoked)
+2026-12-22T09:06:33.526Z [saboteur  ] SURVIVED mut-a678e7e3f9 (src/retry.mjs:19 `>` -> `>=`) — handing off to Surgeon.
+2026-12-22T09:06:33.526Z [surgeon   ] Skipped mut-a678e7e3f9: Running in dry-run mode (Tirion not invoked)
+2026-12-22T09:14:53.639Z [saboteur  ] SURVIVED mut-9a9c752c33 (src/retry.mjs:8 `===` -> `!==`) — handing off to Surgeon.
+2026-12-22T09:14:53.639Z [surgeon   ] Skipped mut-9a9c752c33: Running in dry-run mode (Tirion not invoked)
+2026-12-22T09:23:13.744Z [saboteur  ] SURVIVED mut-389dc94dd1 (src/retry.mjs:11 `&&` -> `||`) — handing off to Surgeon.
+2026-12-22T09:23:13.745Z [surgeon   ] Skipped mut-389dc94dd1: Running in dry-run mode (Tirion not invoked)
+2026-12-22T09:31:33.920Z [saboteur  ] KILLED mut-c9f803b1f4 (src/retry.mjs:6 `false` -> `true`) in 68ms.
+2026-12-22T09:39:54.062Z [saboteur  ] SURVIVED mut-ba8be0a04b (src/retry.mjs:9 `true` -> `false`) — handing off to Surgeon.
+2026-12-22T09:39:54.063Z [surgeon   ] Skipped mut-ba8be0a04b: Running in dry-run mode (Tirion not invoked)
+2026-12-22T09:39:54.067Z [report    ] Morning report written to /home/runner/work/breakshift/breakshift/runs/morning-report.html and /home/runner/work/breakshift/breakshift/runs/morning-report.md.
+2026-12-22T09:39:54.067Z [omega     ] Ledger chain verification: valid=true (0 entries).
